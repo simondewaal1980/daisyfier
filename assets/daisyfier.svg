@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Daisyfier">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#102a43"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <path d="M168 120h90c86 0 146 54 146 136s-60 136-146 136h-90V120zm74 70v132h18c42 0 70-24 70-66s-28-66-70-66h-18z" fill="#ffffff"/>
+  <path d="M108 196c22-30 52-48 88-54" fill="none" stroke="#93c5fd" stroke-width="22" stroke-linecap="round"/>
+  <path d="M108 316c22 30 52 48 88 54" fill="none" stroke="#93c5fd" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="398" cy="106" r="26" fill="#fbbf24"/>
+</svg>

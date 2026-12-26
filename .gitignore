@@ -1,0 +1,11 @@
+/target/
+**/*.rs.bk
+*.tmp
+.daisyfier-*
+**/.qmlls.ini
+/dist/
+/packaging/flatpak/build/
+/packaging/flatpak/repo/
+/packaging/flatpak/.flatpak-builder/
+/packaging/flatpak/.tools/
+__pycache__/

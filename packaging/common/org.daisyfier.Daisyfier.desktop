@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Daisyfier
+Comment=Convert audiobooks to DAISY 2.02
+Comment[nl]=Audioboeken omzetten naar DAISY 2.02
+Exec=daisyfier
+Icon=org.daisyfier.Daisyfier
+Terminal=false
+Categories=AudioVideo;Audio;Utility;
+Keywords=DAISY;audiobook;luisterboek;mp3;converter;
+StartupNotify=true
+StartupWMClass=daisyfier

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.daisyfier.Daisyfier</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Daisyfier</name>
+  <summary>Convert audiobooks to DAISY 2.02</summary>
+  <summary xml:lang="nl">Audioboeken omzetten naar DAISY 2.02</summary>
+  <description>
+    <p>Daisyfier converts audiobooks into DAISY 2.02 audioNcc books (type 2: full audio with NCC navigation, without synchronized text).</p>
+    <p>It accepts everything ffmpeg can decode: mp3, m4b, m4a, mp4, aac, flac, ogg/opus, wav, wma and mkv/webm, as well as folders and m3u/m3u8 playlists. Embedded chapters become sections automatically, and the generated book is validated before it is written.</p>
+    <ul>
+      <li>Speech and music presets with CBR MP3 output via ffmpeg</li>
+      <li>Dutch graphical interface and the daisyfier-cli command-line tool</li>
+      <li>Light and dark themes</li>
+    </ul>
+    <p xml:lang="nl">Daisyfier zet audioboeken om naar DAISY 2.02 audioNcc-boeken (type 2: volledige audio met NCC-navigatie, zonder gesynchroniseerde tekst).</p>
+    <p xml:lang="nl">Het accepteert alles wat ffmpeg kan decoderen: mp3, m4b, m4a, mp4, aac, flac, ogg/opus, wav, wma en mkv/webm, evenals mappen en m3u/m3u8-playlists. Ingebedde hoofdstukken worden automatisch secties en het gegenereerde boek wordt gevalideerd voordat het wordt weggeschreven.</p>
+    <ul>
+      <li xml:lang="nl">Spraak- en muziekpresets met CBR-MP3-uitvoer via ffmpeg</li>
+      <li xml:lang="nl">Nederlandstalige grafische interface en het opdrachtregelprogramma daisyfier-cli</li>
+      <li xml:lang="nl">Lichte en donkere thema's</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">org.daisyfier.Daisyfier.desktop</launchable>
+  <provides>
+    <binary>daisyfier</binary>
+    <binary>daisyfier-cli</binary>
+  </provides>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>DAISY</keyword>
+    <keyword>audiobook</keyword>
+    <keyword>luisterboek</keyword>
+    <keyword>mp3</keyword>
+    <keyword>converter</keyword>
+  </keywords>
+  <developer id="org.daisyfier">
+    <name>Daisyfier</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-26"/>
+  </releases>
+</component>

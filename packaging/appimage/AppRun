@@ -1,0 +1,26 @@
+#!/bin/sh
+# AppRun voor de Daisyfier-AppImage: zorgt dat de GUI de meegeleverde
+# Qt-plugins, QML-modules en ffmpeg/ffprobe gebruikt en start daarna Daisyfier.
+# De Qt-bibliotheken worden via RPATH ($ORIGIN/../lib) gevonden, niet via
+# LD_LIBRARY_PATH: zo blijven systeemprogramma's die Daisyfier aanroept
+# (bijvoorbeeld xdg-open) gewoon met de bibliotheken van het systeem werken.
+set -e
+HERE="${APPDIR:-$(dirname "$(readlink -f "$0")")}"
+
+export PATH="$HERE/usr/bin:$PATH"
+export QT_PLUGIN_PATH="$HERE/usr/plugins"
+export QT_QPA_PLATFORM_PLUGIN_PATH="$HERE/usr/plugins/platforms"
+export QML_IMPORT_PATH="$HERE/usr/qml"
+
+# CLI-modus: './Daisyfier-<versie>-x86_64.AppImage --cli --help'. Zo is ook
+# het meegeleverde opdrachtregelprogramma direct via de AppImage te gebruiken.
+if [ "${1:-}" = "--cli" ]; then
+    shift
+    exec "$HERE/usr/bin/daisyfier-cli" "$@"
+fi
+# Ook handig: als de AppRun (bijv. na --appimage-extract) als 'daisyfier-cli'
+# wordt aangeroepen, start dan de CLI in plaats van de GUI.
+if [ "${0##*/}" = "daisyfier-cli" ]; then
+    exec "$HERE/usr/bin/daisyfier-cli" "$@"
+fi
+exec "$HERE/usr/bin/daisyfier" "$@"

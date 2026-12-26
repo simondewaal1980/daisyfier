@@ -1,0 +1,19 @@
+[package]
+name = "daisyfier-cli"
+description = "Opdrachtregelversie van Daisyfier"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "daisyfier-cli"
+path = "src/main.rs"
+
+[dependencies]
+daisyfier-core = { path = "../daisyfier-core" }
+clap.workspace = true
+ctrlc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

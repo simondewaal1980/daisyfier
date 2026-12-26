@@ -1,0 +1,49 @@
+app-id: org.daisyfier.Daisyfier
+runtime: org.kde.Platform
+runtime-version: "6.11"
+sdk: org.kde.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: daisyfier
+
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  # Daisyfier leest audioboeken en schrijft DAISY-boeken op door de gebruiker
+  # gekozen locaties; Qt Quick-dialogen krijgen in de sandbox geen
+  # portal-toegang tot willekeurige paden, dus geef toegang tot de gebruikelijke
+  # opslaglocaties.
+  - --filesystem=home
+  - --filesystem=/media
+  - --filesystem=/run/media
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/daisyfier/cargo
+    QMAKE: /usr/bin/qmake
+
+modules:
+  - name: daisyfier
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --locked --offline -p daisyfier -p daisyfier-cli
+      - install -Dm755 target/release/daisyfier /app/bin/daisyfier
+      - install -Dm755 target/release/daisyfier-cli /app/bin/daisyfier-cli
+      - install -Dm644 assets/daisyfier.svg /app/share/icons/hicolor/scalable/apps/org.daisyfier.Daisyfier.svg
+      - install -Dm644 packaging/common/org.daisyfier.Daisyfier.desktop /app/share/applications/org.daisyfier.Daisyfier.desktop
+      - install -Dm644 packaging/common/org.daisyfier.Daisyfier.metainfo.xml /app/share/metainfo/org.daisyfier.Daisyfier.metainfo.xml
+      - install -Dm644 LICENSE /app/share/licenses/org.daisyfier.Daisyfier/LICENSE
+      - install -Dm644 README.md /app/share/doc/org.daisyfier.Daisyfier/README.md
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - target
+          - dist
+          - packaging/flatpak/.flatpak-builder
+          - packaging/flatpak/build
+          - packaging/flatpak/repo
+      - cargo-sources.json

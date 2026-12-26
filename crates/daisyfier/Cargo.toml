@@ -1,0 +1,23 @@
+[package]
+name = "daisyfier"
+description = "Nederlandstalige Qt 6-GUI voor Daisyfier"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[[bin]]
+name = "daisyfier"
+path = "src/main.rs"
+
+[dependencies]
+daisyfier-core = { path = "../daisyfier-core" }
+cxx.workspace = true
+cxx-qt.workspace = true
+cxx-qt-lib.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+
+[build-dependencies]
+cxx-qt-build.workspace = true
